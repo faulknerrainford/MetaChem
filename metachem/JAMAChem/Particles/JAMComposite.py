@@ -9,15 +9,16 @@ Has a graph of its atomic structure defining its atomic bond availability
 
 The combination of these representations defines a unique composite
 """
-from Particles import JAMParticle
+from metachem.JAMAChem.Particles import JAMParticle
 
 class JAMComposite(JAMParticle):
 
-    def __init__(self, mat, bond_points, elements, size, weight, tree, graph):
+    def __init__(self, mat, bond_points, elements, size, weight, tree, graph, labels):
         super().__init__(mat, bond_points, None, elements, size, weight)
         self.tree = tree
         self.graph = graph
-        self.id = hash([tree, graph])
+        self.labels = labels
+        self.id = hash([tree, graph, labels])
 
 class BondTree:
 

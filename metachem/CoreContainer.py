@@ -213,9 +213,9 @@ class ListEnvironment(CoreNode.Environment):
         Returns storage to confirm successful change.
 
         """
-        if variables and isinstance(variables, list):
+        if (variables is not None) and isinstance(variables, list):
             [self.list.remove(var) for var in variables]
-        elif variables:
+        elif variables is not None:
             self.list.remove(variables)
         return self.list
 

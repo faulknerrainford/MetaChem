@@ -173,9 +173,9 @@ class LoadSampler(CoreNode.Sampler):
             self.sample = [random.choice(string.ascii_uppercase) for _ in range(0, self.tank_size)]
         elif self.load_type == "int":
             self.sample = [random.randint(0, 100) for _ in range(0, self.tank_size)]
-        elif self.load_type == "RBN":
-            factory = WatsonRBNParticleFactory(8, 2)
-            self.sample = factory.createParticles(self.tank_size)
+        # elif self.load_type == "RBN":
+        #     factory = WatsonRBNParticleFactory(8, 2)
+        #     self.sample = factory.createParticles(self.tank_size)
         elif isinstance(self.load_type, ParticleFactory):
             self.sample = self.load_type.createParticles(self.tank_size)
 
@@ -235,7 +235,7 @@ class TimingsDecision(CoreNode.Decision):
             Option of which control edge to take from this control node.
 
         """
-        if self.gen <= self.gen_thresh and self.tank_size >= self.sample_size:
+        if self.gen < self.gen_thresh and self.tank_size >= self.sample_size:
             return 0
         elif self.time < self.time_thresh:
             return 1

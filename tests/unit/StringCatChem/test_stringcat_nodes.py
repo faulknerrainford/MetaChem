@@ -49,6 +49,7 @@ class Test(TestCase):
         self.assertIn((Sload, TTanks), graph.edges, "Connection to TTanks not added to graph")
 
     def test_string_cat_decomp_decision(self):
+        Scomposite = ListSample(graph)
         Scomposite.add("ASDTKHHIOUH")
         Ddecomp = stringcat_nodes.StringCatDecompDecision(graph, 2, Scomposite)
         Ddecomp.read()
@@ -63,6 +64,7 @@ class Test(TestCase):
         Scomposite.remove("SDGHIO")
 
     def test_string_cat_concat_action(self):
+        Scomposite = ListSample(graph)
         Aconcat = stringcat_nodes.StringCatConcatAction(graph, Scomposite, Scomposite)
         Scomposite.add(["BBA", "CC"])
         # check node and connections added to graph

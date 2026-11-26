@@ -21,7 +21,7 @@ class TestClockObserver(TestCase):
         otime = CoreControl.ClockObserver(graph, VTime, VTime)
         otime.clock = 0
         otime.pull()
-        self.assertEqual(VTime.read(), [], "Time not removed from clock")
+        self.assertEqual(VTime.read(), [],"Time not removed from clock")
 
     def test_process(self):
         graph = nx.DiGraph()
@@ -59,7 +59,9 @@ class test_Simple_Sampler(TestCase):
         SSample.list = [5, 6, 7, 8, 9]
         ssampler.transition()
         self.assertEqual(7, len(TTank.list), "Incorrect sampling")
+        self.assertEqual(3, len(SSample.list), "Incorrect sampling")
         ssampler.transition()
         self.assertEqual(9, len(TTank.list), "Incorrect sampling")
-        ssampler.transition()
         self.assertEqual(1, len(SSample.list), "Incorrect sampling")
+        ssampler.transition()
+        self.assertEqual(0, len(SSample.list), "Incorrect sampling")

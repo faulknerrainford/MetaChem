@@ -23,26 +23,26 @@ class TestWellMixedTank(TestCase):
         sim.run_graph(1000000000)
         tank.print_tank()
 
-    # def test_tank_issues(self):
-    #     bond = RBNSpikeyWatsonBond()
-    #     tank = WellMixedTank(bond, sample_size=2, load_type='RBN', generations=1)
-    #     # Set random seed as 123
-    #     seed(123)
-    #     # Save tank
-    #     # file = open("test_tank_issues.pkl", 'wb')
-    #     # pickle.dump(tank.tank.list, file)
-    #     # file.close()
-    #     # Load tank
-    #     file = open("test_tank_issues.pkl", 'rb')
-    #     tank.tank.list = pickle.load(file)
-    #     file.close()
-    #     # TODO: Run single generation
-    #     sim = Simulate(tank.graph, tank.start, verbose=False)
-    #     sim.run_graph(1000000000)
-    #     # TODO: Check products
-    #     pass
-    #     # TODO: set up sample and run bond graph with sample to find issue
-    #     # TODO: Check on full run with same initial tank and random seed
+    def test_tank_issues(self):
+        bond = RBNSpikeyWatsonBond()
+        tank = WellMixedTank(bond, sample_size=2, load_type='RBN', generations=1)
+        # Set random seed as 123
+        seed(123)
+        # Save tank
+        # file = open("test_tank_issues.pkl", 'wb')
+        # pickle.dump(tank.tank.list, file)
+        # file.close()
+        # Load tank
+        file = open("test_tank_issues.pkl", 'rb')
+        tank.tank.list = pickle.load(file)
+        file.close()
+        # TODO: Run single generation
+        sim = Simulate(tank.graph, tank.start, verbose=False)
+        sim.run_graph(1000000000)
+        # TODO: Check products
+        pass
+        # TODO: set up sample and run bond graph with sample to find issue
+        # TODO: Check on full run with same initial tank and random seed
 
 
 class TestLoadSampler(TestCase):
@@ -93,14 +93,16 @@ class TestTimingsDecision(TestCase):
         Vtime.add(17)
         VGen = CoreContainer.ListEnvironment(graph)
         VGen.add(83)
-        dloop = TimingsDecision(graph, [VGen, Vtime], 1000, 1000)
+        TTank = CoreContainer.ListTank(graph)
+        TTank.add(['A', 'B', 'C'])
+        dloop = TimingsDecision(graph, [VGen, Vtime, TTank], 1000, 1000, 2)
         dloop.read()
         self.assertEqual(dloop.time, 17, "Time incorrect")
         self.assertEqual(dloop.gen, 83, "Gen incorrect")
 
     def test_process(self):
         graph = nx.DiGraph()
-        dloop = TimingsDecision(graph, None, 1000, 1000)
+        dloop = TimingsDecision(graph, None, 1000, 1000, 0)
         dloop.time = 17
         dloop.gen = 83
         self.assertEqual(0, dloop.process(), "Failed to loop on bonding within gen.")

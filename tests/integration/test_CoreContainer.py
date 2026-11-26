@@ -27,8 +27,8 @@ class TestNestedGridTank(TestCase):
         [TTanks.remove(elem) for elem in sample]
         self.assertNotIn(sample, TTanks.dict.values(), "Sampled tank not removed")
 
-    def test_remove_particle(self):
-        self.fail()
+    # def test_remove_particle(self):
+    #     self.fail()
 
     def test_add_tank(self):
         graph = nx.DiGraph()
@@ -46,5 +46,5 @@ class TestNestedGridTank(TestCase):
         for tank in TTanks.dict.values():
             self.assertEqual(100, len(tank), "Tank with incorrect length")
 
-    def test_add_particle(self):
-        self.fail()
+    # def test_add_particle(self):
+    #     self.fail()

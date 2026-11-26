@@ -3,7 +3,7 @@ JAMMolecules are instances of JAMComposites
 
 They have a list of bonds used in their creation
 """
-from Particles import JAMInstance
+from metachem.JAMAChem.Particles import JAMInstance
 
 
 class JAMMolecule(JAMInstance):
